@@ -48,3 +48,10 @@ Check:
 Seq Scan? → add index
 Slow time? → optimize
  
+how internally works - 
+        m@gmail.com
+       /            \
+  c@gmail.com      t@gmail.com
+   /     \           /     \
+ a..f   h..l     n..s     u..z
+like c@gmail.com if c<m go left like that
