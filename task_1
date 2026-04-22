@@ -1,0 +1,21 @@
+
+1. pull the image if not present, creates container, starts container in background
+docker run --name postgres14 \
+  -e POSTGRES_USER=admin \
+  -e POSTGRES_PASSWORD=admin123 \
+  -e POSTGRES_DB=taskdb \
+  -p 5432:5432 \
+  -d postgres:14
+
+2. go inside container psql(open psql cli), -U(login as user admin), -d(connect to database taskdb inside we can create table)
+docker exec -it d41172009602 psql -U admin -d taskdb
+
+3. \l - list all database
+   \dt - list tables
+   \d users - describe table if table exist
+   \c taskdb -- connect to taskdb
+
+4. .sql file create a table and run the command -
+  Postgres docker exec -i d41172009602 psql -U admin -d taskdb < schema.sql
+
+5. 
