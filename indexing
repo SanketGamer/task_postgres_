@@ -1,0 +1,50 @@
+
+What is Indexing? (Super Simple)
+
+Think of a book.
+Without index → you read every page
+With index → you jump directly to page
+
+Same in database:
+Without index → DB scans all rows (FULL TABLE SCAN)
+With index → DB jumps to needed rows (FAST LOOKUP)
+
+SELECT * FROM users WHERE email = 'test@gmail.com';
+--> No index → check every row
+with index on email <- direct lookup
+
+Why Use Index?
+Use index when:
+Column is used in: WHERE,JOIN,ORDER BY,GROUP BY
+Table is large (1000+ rows, realistically millions)
+
+Don’t use index when:
+Table is very small
+Column has low uniqueness (e.g., gender: M/F)
+Too many writes (INSERT/UPDATE slow down)
+
+What happend internally --
+PostgreSQL uses B-Tree index (default)
+        root
+       /    \
+   node     node
+   /  \      /  \
+ data data data data
+ so instead of full scan O(n)
+ super scan O(log n)
+
+without index - 
+SELECT * FROM users WHERE email = 'test@gmail.com';
+Seq Scan on users
+Rows Removed by Filter: 999999
+Execution Time: 120 ms
+
+ with index -
+ CREATE INDEX idx_users_email ON users(email);
+ Index Scan using idx_users_email
+ Execution Time: 1 ms
+
+Check:
+Seq Scan? → add index
+Slow time? → optimize
+ 
